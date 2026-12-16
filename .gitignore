@@ -1,0 +1,24 @@
+.env
+venv/
+env/
+__pycache__/
+*.pyc
+db.sqlite3
+staticfiles/
+media/resumes/*
+!media/resumes/.gitkeep
+.DS_Store
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+kubeconfig
+kubeconfig.*
+
+# Build/test artifacts
+.pytest_cache/
+.coverage
+htmlcov/

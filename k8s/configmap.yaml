@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: alumni-config
+  namespace: alumni
+data:
+  DEBUG: "False"
+  USE_SQLITE: "False"
+  ALLOWED_HOSTS: "*"
+  DB_NAME: "alumni_portal_db"
+  DB_USER: "alumni_user"
+  DB_HOST: "postgres"
+  DB_PORT: "5432"
