@@ -64,8 +64,21 @@ pipeline {
                       -f "$DEPLOY_DIR/docker-compose.yml" \
                       up -d --no-deps --no-build web
 
-                    curl --fail --retry 10 --retry-delay 5 \
-                      http://localhost:8000/
+                    echo "Waiting for Django application to become ready..."
+
+                    for attempt in $(seq 1 30); do
+                        if curl -4 -fsS --max-time 5 http://localhost:8000/ -o /dev/null; then
+                            echo "Django application is healthy!"
+                            exit 0
+                        fi
+
+                        echo "Attempt $attempt: application not ready. Waiting 5 seconds..."
+                        sleep 5
+                    done
+
+                    echo "Application failed to become healthy."
+                    docker logs --tail 50 alumni-web
+                    exit 1
                 '''
             }
         }
